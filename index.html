@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرأة في سوق العمل - قراءة سكانية</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* === الهوية البصرية المستوحاة من الإنفوجرافيك === */
+        :root {
+            --main-purple: #5A4A9B; /* البنفسجي الأساسي */
+            --light-purple: #E8E4F3;
+            --dark-blue: #1F2A44; /* لون العناوين في الإنفوجرافيك */
+            --bg-white: #FFFFFF;
+            --text-gray: #444;
+        }
+
+        body {
+            font-family: "Tahoma", "Arial", sans-serif;
+            margin: 0;
+            background: var(--bg-white);
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* الهيدر */
+        .hero {
+            background: var(--bg-white);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 24px;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .quote-box {
+            background-color: var(--main-purple);
+            color: white;
+            padding: 20px;
+            border-radius: 50px 0 50px 0;
+            margin: 30px auto;
+            max-width: 800px;
+            font-size: 18px;
+        }
+
+        /* العناوين الكبيرة مثل الإنفوجرافيك */
+        .section-header {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .section-header span {
+            background: white;
+            color: var(--dark-blue);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* الوصف تحت الرسوم البيانية */
+        .stats-description {
+            background: #f9f9f9;
+            border-right: 5px solid var(--main-purple);
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .stats-description ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .stats-description ul li::before {
+            content: "•";
+            color: var(--main-purple);
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-right: -1em;
+        }
+
+        .stats-description ul li {
+            padding-right: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        canvas {
+            margin: 20px 0;
+            max-height: 400px;
+        }
+
+        footer {
+            background-color: var(--main-purple);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+        }
+
+        .conclusion-box {
+            border: 2px solid var(--main-purple);
+            background: var(--light-purple);
+            padding: 20px;
+            border-radius: 15px;
+            color: var(--dark-blue);
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>المرأة في سوق العمل:</h1>
+    <h2>قراءة سكانية لمستقبل الوظائف النسائية</h2>
+    
+    <div class="quote-box">
+        المرأة السعودية اليوم ليست فقط مشاركة في سوق العمل، بل هي جزء أساسي في بنائه - الأميرة ريما بنت بندر آل سعود
+    </div>
+
+    <p style="max-width: 800px; margin: auto;">
+        برزت مشاركة المرأة في سوق العمل كأحد أهم محركات التنمية الاقتصادية والاجتماعية. تسعى هذه القراءة السكانية إلى تسليط الضوء على واقع مشاركة المرأة السعودية، وتحليل آثارها على الأسرة والاقتصاد، وقراءة مستقبل الوظائف النسائية في ضوء المؤشرات السكانية الحديثة ورؤية 2030.
+    </p>
+</header>
+
+<section class="section">
+    <div class="section-header">
+        <h3>معدل مشاركة المرأة في سوق العمل</h3>
+        <span>01</span>
+    </div>
+    <canvas id="chart1"></canvas>
+    <div class="stats-description">
+        <ul>
+            <li>ارتفعت نسبة مشاركة المرأة في القوى العاملة من 25.9% في عام 2020 إلى أكثر من 36% في عامي 2024-2025.</li>
+            <li>يقابل هذا الارتفاع استقرار نسبي في مشاركة الذكور، مما يشير إلى تحسن فرص العمل المتاحة للنساء.</li>
+            <li>تعكس هذه النتائج توجهاً عاماً نحو زيادة دمج المرأة في سوق العمل ضمن التحولات الاقتصادية الحديثة.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h3>تطور مشاركة المرأة في اتخاذ القرار</h3>
+        <span>02</span>
+    </div>
+    <canvas id="chart2"></canvas>
+    <div class="stats-description">
+        <ul>
+            <li>ارتفعت نسبة مشاركة المرأة في اتخاذ القرار من 17.6% في عام 2017 إلى 44.1% في عام 2025.</li>
+            <li>ارتفاع ملحوظ في تمثيل المرأة في مواقع صنع القرار يعكس تحولاً سكانياً ومؤسسياً مدعوماً بالتشريعات.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h3>التمكين القيادي للمرأة</h3>
+        <span>03</span>
+    </div>
+    <canvas id="chart3"></canvas>
+    <div class="stats-description">
+        <ul>
+            <li>نسبة النساء في المناصب القيادية المتوسطة والعليا في القطاعين العام والخاص.</li>
+            <li>ارتفعت نسبة النساء في المناصب القيادية المتوسطة والعليا من 28.6% إلى 44.1% خلال أقل من عقد، مما يعكس انتقال المرأة السعودية من المشاركة الوظيفية إلى الشراكة في اتخاذ القرار.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h3>إنخفاض معدل البطالة عند المرأة</h3>
+        <span>04</span>
+    </div>
+    <canvas id="chart4"></canvas>
+    <div class="stats-description">
+        <ul>
+            <li>وصلت بطالة النساء السعوديات إلى أدنى مستوياتها التاريخية، حيث سجلت 10.5% في الربع الأول من عام 2025.</li>
+            <li>تعود هذه النتائج إلى زيادة مشاركة المرأة في مختلف القطاعات، والتشريعات الداعمة لتوطين الوظائف.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="conclusion-box">
+        تعكس مؤشرات سوق العمل السعودي تحولاً سكانياً عميقاً في دور المرأة، حيث انتقلت من المشاركة الوظيفية إلى الشراكة في اتخاذ القرار والقيادة. ويؤكد هذا التقدم أن تمكين المرأة لم يعد خياراً مرحلياً، بل ركيزة أساسية لتحقيق التنمية الاقتصادية والاجتماعية المستدامة وتحقيق رؤية 2030.
+    </div>
+</section>
+
+<footer>
+    <p>تم إعداد هذا المشروع بناءً على المؤشرات الإحصائية الرسمية لتمكين المرأة</p>
+</footer>
+
+<script>
+    // الإعدادات العامة للرسوم
+    const purpleColor = '#5A4A9B';
+    const lightPurple = '#E8E4F3';
+
+    // الرسم 1: معدل المشاركة
+    new Chart(document.getElementById('chart1'), {
+        type: 'bar',
+        data: {
+            labels: ['2020', '2024', '2025'],
+            datasets: [{
+                label: 'الإناث',
+                data: [25.9, 34, 36],
+                backgroundColor: purpleColor
+            }, {
+                label: 'الذكور',
+                data: [65, 66, 66],
+                backgroundColor: lightPurple
+            }]
+        }
+    });
+
+    // الرسم 2: اتخاذ القرار
+    new Chart(document.getElementById('chart2'), {
+        type: 'line',
+        data: {
+            labels: ['2017', '2020', '2025'],
+            datasets: [{
+                label: 'النسبة',
+                data: [17.6, 35, 44.1],
+                borderColor: purpleColor,
+                tension: 0.1,
+                fill: false
+            }]
+        }
+    });
+
+    // الرسم 3: التمكين القيادي
+    new Chart(document.getElementById('chart3'), {
+        type: 'bar',
+        data: {
+            labels: ['2017', '2025'],
+            datasets: [{
+                label: 'النسبة',
+                data: [28.6, 44.1],
+                backgroundColor: [lightPurple, purpleColor]
+            }]
+        }
+    });
+
+    // الرسم 4: البطالة
+    new Chart(document.getElementById('chart4'), {
+        type: 'line',
+        data: {
+            labels: ['2022', '2024', 'الربع الأول 2025'],
+            datasets: [{
+                label: 'معدل البطالة',
+                data: [18, 15, 10.5],
+                borderColor: purpleColor,
+                backgroundColor: 'rgba(90, 74, 155, 0.1)',
+                fill: true
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>
